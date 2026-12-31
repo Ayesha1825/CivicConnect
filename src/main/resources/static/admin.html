@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicConnect | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Icon library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Chart library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="admin-logo">
+                <div class="logo-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <div>
+                    <h2>CivicConnect</h2>
+                    <span>ADMIN PANEL</span>
+                </div>
+            </div>
+
+            <div class="sidebar-heading">MAIN MENU</div>
+
+            <nav class="admin-navigation">
+
+                <button class="nav-item active" data-page="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="nav-item" data-page="all-complaints">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>All Complaints</span>
+                </button>
+
+                <button class="nav-item" data-page="pending">
+                    <i data-lucide="clock"></i>
+                    <span>Pending Complaints</span>
+                </button>
+
+                <button class="nav-item" data-page="in-progress">
+                    <i data-lucide="refresh-cw"></i>
+                    <span>In Progress</span>
+                </button>
+
+                <button class="nav-item" data-page="resolved">
+                    <i data-lucide="check-circle"></i>
+                    <span>Resolved Complaints</span>
+                </button>
+
+                <div class="sidebar-heading">REVIEW & SUPPORT</div>
+
+                <button class="nav-item" data-page="verification">
+                    <i data-lucide="shield-check"></i>
+                    <span>Verify Complaints</span>
+                </button>
+
+                <button class="nav-item" data-page="archived">
+                    <i data-lucide="archive"></i>
+                    <span>Archived Complaints</span>
+                </button>
+
+                <button class="nav-item" data-page="feedback">
+                    <i data-lucide="star"></i>
+                    <span>Feedback & Ratings</span>
+                </button>
+
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="/" class="back-home">
+                    <i data-lucide="home"></i>
+                    <span>Back to Homepage</span>
+                </a>
+
+                <button class="logout-button" id="logoutButton">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation menu">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1 id="pageHeading">Admin Dashboard</h1>
+                    <p>Manage community complaints and monitor progress.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-icon">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <span>Admin Panel</span>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD PAGE -->
+            <section class="admin-page active" id="dashboard">
+
+                <div class="welcome-section">
+                    <div>
+                        <h2>Dashboard Overview</h2>
+                        <p>Here's an overview of community complaints.</p>
+                    </div>
+
+                    <span class="dashboard-label">
+                        <i data-lucide="activity"></i>
+                        Complaint Monitoring
+                    </span>
+                </div>
+
+
+                <!-- SUMMARY CARDS -->
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <div class="summary-top">
+                            <div class="summary-icon purple-icon">
+                                <i data-lucide="layers"></i>
+                            </div>
+                            <span class="summary-tag">TOTAL</span>
+                        </div>
+
+                        <h3 id="totalComplaints">--</h3>
+                        <p>Total Complaints</p>
+                    </div>
+
+
+                    <div class="summary-card">
+                        <div class="summary-top">
+                            <div class="summary-icon red-icon">
+                                <i data-lucide="hourglass"></i>
+                            </div>
+                            <span class="summary-tag">PENDING</span>
+                        </div>
+
+                        <h3 id="pendingComplaints">--</h3>
+                        <p>Pending Complaints</p>
+                    </div>
+
+
+                    <div class="summary-card">
+                        <div class="summary-top">
+                            <div class="summary-icon orange-icon">
+                                <i data-lucide="refresh-cw"></i>
+                            </div>
+                            <span class="summary-tag">ACTIVE</span>
+                        </div>
+
+                        <h3 id="progressComplaints">--</h3>
+                        <p>In Progress</p>
+                    </div>
+
+
+                    <div class="summary-card">
+                        <div class="summary-top">
+                            <div class="summary-icon green-icon">
+                                <i data-lucide="badge-check"></i>
+                            </div>
+                            <span class="summary-tag">COMPLETED</span>
+                        </div>
+
+                        <h3 id="resolvedComplaints">--</h3>
+                        <p>Resolved Complaints</p>
+                    </div>
+
+                </div>
+
+
+                <!-- CHARTS -->
+                <div class="dashboard-charts">
+
+                    <div class="chart-card resolution-card">
+
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Complaint Resolution</h3>
+                                <p>Overall resolution percentage</p>
+                            </div>
+                        </div>
+
+                        <div class="resolution-chart">
+                            <canvas id="resolutionChart"></canvas>
+
+                            <div class="chart-center">
+                                <strong id="resolvedPercentage">0%</strong>
+                                <span>Resolved</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-legend">
+
+                            <div>
+                                <span class="legend-dot resolved-dot"></span>
+                                Resolved
+                            </div>
+
+                            <div>
+                                <span class="legend-dot progress-dot"></span>
+                                In Progress
+                            </div>
+
+                            <div>
+                                <span class="legend-dot pending-dot"></span>
+                                Pending
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-card monthly-card">
+
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Monthly Complaints Overview</h3>
+                                <p>Received and resolved complaints</p>
+                            </div>
+
+                            <select id="yearFilter" aria-label="Select year">
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                            </select>
+                        </div>
+
+                        <div class="monthly-chart">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+
+                        <div class="line-legend">
+                            <span>
+                                <i class="received-line"></i>
+                                Received
+                            </span>
+
+                            <span>
+                                <i class="resolved-line"></i>
+                                Resolved
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT COMPLAINTS -->
+                <div class="recent-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Recent Complaints</h3>
+                            <p>Latest complaints submitted by residents.</p>
+                        </div>
+
+                        <button class="view-all-button"
+                            data-open-page="all-complaints">
+                            View All
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentComplaintsBody">
+                                <tr>
+                                    <td colspan="5">
+                                        Complaint records will appear here.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALL COMPLAINTS -->
+            <section class="admin-page" id="all-complaints">
+
+                <div class="content-card">
+                    <h2>All Complaints</h2>
+                    <p>View and manage all complaints submitted by residents.</p>
+
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Address</th>
+                                    <th>Date</th>
+                                    <th>Latitude</th>
+                                    <th>Longitude</th>
+                                    <th>Map</th>
+                                    <th>Photo Evidence</th>
+                                    <th>Status & Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="allComplaintsBody">
+                                <tr>
+                                    <td colspan="10">No complaint records loaded yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- PENDING COMPLAINTS -->
+            <section class="admin-page" id="pending">
+
+                <div class="content-card">
+                    <h2>Pending Complaints</h2>
+                    <p>Complaints waiting for administrative action.</p>
+
+                    <div id="pendingList" class="complaint-list">
+                        No pending complaints loaded yet.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- IN PROGRESS -->
+            <section class="admin-page" id="in-progress">
+
+                <div class="content-card">
+                    <h2>In Progress Complaints</h2>
+                    <p>Complaints currently being addressed.</p>
+
+                    <div id="progressList" class="complaint-list">
+                        No in-progress complaints loaded yet.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- RESOLVED -->
+            <section class="admin-page" id="resolved">
+
+                <div class="content-card">
+                    <h2>Resolved Complaints</h2>
+                    <p>Complaints marked as resolved.</p>
+
+                    <div id="resolvedList" class="complaint-list">
+                        No resolved complaints loaded yet.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- VERIFY COMPLAINTS -->
+            <section class="admin-page" id="verification">
+
+                <div class="content-card">
+                    <h2>Verify Complaints</h2>
+                    <p>Review complaint details and evidence before verification.</p>
+
+                    <div id="verificationList" class="complaint-list">
+                        No complaints awaiting verification.
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ARCHIVED COMPLAINTS -->
+            <section class="admin-page" id="archived">
+
+                <div class="content-card">
+                    <h2>Archived Complaints</h2>
+
+                    <p>
+                        View previously archived complaints and restore them
+                        whenever necessary.
+                    </p>
+
+                    <div id="archivedList" class="complaint-list">
+                        No archived complaints found.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- FEEDBACK AND RATINGS -->
+            <section class="admin-page" id="feedback">
+
+                <div class="content-card">
+                    <h2>Resident Feedback & Ratings</h2>
+
+                    <p>
+                        Review ratings and comments submitted by residents.
+                    </p>
+
+                    <div class="feedback-summary">
+
+                        <div class="summary-card">
+                            <h3 id="totalFeedback">0</h3>
+                            <p>Total Feedback</p>
+                        </div>
+
+                        <div class="summary-card">
+                            <h3 id="averageRating">0.0 / 5</h3>
+                            <p>Average Rating</p>
+                        </div>
+
+                    </div>
+
+                    <div id="feedbackList" class="complaint-list">
+                        No feedback received yet.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="admin-footer">
+                <p>© 2026 CivicConnect | Community Complaint Management System</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

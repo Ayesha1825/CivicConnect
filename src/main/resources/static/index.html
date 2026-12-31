@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicConnect | Your Community, Your Voice</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" data-page="home">
+        Civic<span>Connect</span>
+    </a>
+
+    <button id="menuButton" type="button">☰</button>
+</header>
+
+<div class="layout">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="sidebar">
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <button class="nav-link active" data-page="home">
+            🏠 Home
+        </button>
+
+        <button class="nav-link" data-page="report">
+            📢 Report Issue
+        </button>
+
+        <button class="nav-link" data-page="track">
+            🔎 Track Complaint
+        </button>
+
+        <button class="nav-link" data-page="how">
+            📋 How It Works
+        </button>
+
+        <button class="nav-link" data-page="about">
+            ℹ️ About Us
+        </button>
+
+        <button class="nav-link" data-page="feedback">
+            ⭐ Feedback
+        </button>
+
+        <a class="nav-link admin-link" href="/admin-login.html">
+            🔐 Admin Login
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+        <!-- HOME PAGE -->
+        <section class="page active" id="home">
+
+            <div class="hero">
+
+                <p class="eyebrow">
+                    A BETTER COMMUNITY STARTS WITH YOU
+                </p>
+
+                <h1>
+                    Your Community.<br>
+                    Your Voice.<br>
+                    <span>Our Responsibility.</span>
+                </h1>
+
+                <p>
+                    Report local civic problems, track their progress
+                    and help make your neighbourhood better.
+                </p>
+
+                <button class="primary-button" data-go="report">
+                    Report an Issue →
+                </button>
+
+                <button class="secondary-button" data-go="track">
+                    Track Complaint
+                </button>
+
+            </div>
+
+
+            <div class="features">
+
+                <div class="feature">
+                    📢
+                    <h3>Report</h3>
+                    <p>Submit local civic problems easily.</p>
+                </div>
+
+                <div class="feature">
+                    🔎
+                    <h3>Track</h3>
+                    <p>Check your complaint progress.</p>
+                </div>
+
+                <div class="feature">
+                    🤝
+                    <h3>Improve</h3>
+                    <p>Help build a better neighbourhood.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORT ISSUE PAGE -->
+        <section class="page" id="report">
+
+            <h2>Report a Civic Issue</h2>
+
+            <p>
+                Enter the details of the problem below.
+                Your information will help the administration
+                understand and review the issue.
+            </p>
+
+            <form id="complaintForm">
+
+                <label>Complaint Title</label>
+
+                <input
+                    id="title"
+                    required
+                    placeholder="Example: Damaged road"
+                >
+
+
+                <label>Issue Category</label>
+
+                <select id="category" required>
+
+                    <option value="">Choose category</option>
+                    <option>Road Damage</option>
+                    <option>Garbage</option>
+                    <option>Water Supply</option>
+                    <option>Drainage</option>
+                    <option>Streetlight</option>
+                    <option>Other</option>
+
+                </select>
+
+
+                <label>Description</label>
+
+                <textarea
+                    id="description"
+                    required
+                    placeholder="Explain the problem"
+                ></textarea>
+
+
+                <label>Location / Address</label>
+
+                <input
+                    id="address"
+                    required
+                    placeholder="Enter location"
+                >
+                <input type="hidden" id="latitude">
+                <input type="hidden" id="longitude">
+
+                <label>Upload Problem Photo (optional)</label>
+
+                <input
+                    id="photo"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+
+                <button
+                    type="button"
+                    id="locationButton"
+                    class="secondary-button"
+                >
+                    📍 Use My Current Location
+                </button>
+
+                <p id="locationMessage" class="message"></p>
+
+
+                <button type="submit" class="primary-button">
+                    Submit Complaint →
+                </button>
+
+                <p id="formMessage" class="message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- TRACK COMPLAINT PAGE -->
+        <section class="page" id="track">
+
+            <h2>Track Your Complaint</h2>
+
+            <p>
+                Enter the complaint ID you received after
+                submitting your complaint.
+            </p>
+
+            <form id="trackForm">
+
+                <label>Complaint ID</label>
+
+                <input
+                    id="complaintId"
+                    required
+                    placeholder="CC-1234ABCD"
+                >
+
+                <button class="primary-button">
+                    Track Status →
+                </button>
+
+                <p id="trackMessage" class="message"></p>
+
+            </form>
+
+            <div id="complaintDetails"></div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS PAGE -->
+        <section class="page" id="how">
+
+            <h2>How CivicConnect Works</h2>
+
+            <p>
+                CivicConnect provides a simple process for
+                residents to report problems and follow their progress.
+            </p>
+
+
+            <div class="feature">
+
+                <h3>1. Report an Issue</h3>
+
+                <p>
+                    Residents submit civic complaints by entering
+                    the problem details, category and location.
+                    They can also attach an optional photograph.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>2. Administrative Review</h3>
+
+                <p>
+                    The administration reviews submitted complaints
+                    to check whether the information is complete,
+                    relevant and suitable for further action.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>3. Track Progress</h3>
+
+                <p>
+                    Residents receive a unique complaint ID
+                    that can be used to check the latest status
+                    of their submitted complaint.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>4. Work Towards Resolution</h3>
+
+                <p>
+                    The responsible administration updates the
+                    complaint status as the issue progresses
+                    towards resolution.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT US PAGE -->
+        <section class="page" id="about">
+
+            <h2>About CivicConnect</h2>
+
+            <p>
+                CivicConnect is a digital community complaint
+                management platform designed to connect residents
+                with civic administration through a simple
+                and organised reporting system.
+            </p>
+
+            <p>
+                The platform aims to make reporting local civic
+                problems easier, improve complaint transparency
+                and help residents stay informed about the
+                progress of their complaints.
+            </p>
+
+
+            <div class="feature">
+
+                <h3>1. The Problem</h3>
+
+                <p>
+                    Many neighbourhood problems such as damaged
+                    roads, overflowing garbage, drainage issues,
+                    water supply interruptions and non-functional
+                    streetlights affect everyday life.
+                </p>
+
+                <p>
+                    Residents may face difficulties reporting
+                    these problems, finding the correct authority
+                    and receiving updates after submitting a complaint.
+                    This can make complaint follow-up difficult
+                    and reduce transparency.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>2. Our Mission</h3>
+
+                <p>
+                    Our mission is to create a simple and accessible
+                    digital platform where residents can report
+                    community problems and follow their progress.
+                </p>
+
+                <p>
+                    We aim to encourage public participation,
+                    responsible administration and better
+                    communication between residents and
+                    the authorities responsible for civic services.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>3. Our Objectives</h3>
+
+                <p>
+                    The main objectives of CivicConnect are:
+                </p>
+
+                <ul>
+                    <li>Make civic complaint submission easier.</li>
+                    <li>Provide a unique ID for every complaint.</li>
+                    <li>Allow residents to track complaint progress.</li>
+                    <li>Organise complaints through categories and statuses.</li>
+                    <li>Support administrative complaint verification.</li>
+                    <li>Improve transparency and accountability.</li>
+                    <li>Collect feedback to improve the platform.</li>
+                </ul>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>4. Our Solution</h3>
+
+                <p>
+                    CivicConnect provides an organised online
+                    complaint management system with separate
+                    facilities for residents and administrators.
+                </p>
+
+                <p>
+                    Residents can submit complaints, provide
+                    location details, attach supporting photographs
+                    and track their complaint using a unique ID.
+                </p>
+
+                <p>
+                    Administrators can review complaints, manage
+                    their status, identify duplicate or suspicious
+                    submissions and maintain an organised
+                    complaint record.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>5. Expected Impact</h3>
+
+                <p>
+                    CivicConnect aims to encourage more active
+                    community participation and make complaint
+                    handling more organised.
+                </p>
+
+                <ul>
+                    <li>Improved communication between residents and administrators.</li>
+                    <li>Better visibility of complaint progress.</li>
+                    <li>More organised complaint records.</li>
+                    <li>Reduced confusion during complaint follow-up.</li>
+                    <li>Greater awareness of local civic problems.</li>
+                </ul>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>6. Future Scope</h3>
+
+                <p>
+                    CivicConnect can be expanded with additional
+                    features to make the platform more useful
+                    and accessible.
+                </p>
+
+                <ul>
+                    <li>Mobile-friendly application development.</li>
+                    <li>Browser notifications for complaint updates.</li>
+                    <li>Interactive maps showing complaint locations.</li>
+                    <li>More detailed reports and analytics.</li>
+                    <li>Support for multiple languages.</li>
+                    <li>Integration with authorised civic departments.</li>
+                    <li>Improved complaint verification and feedback facilities.</li>
+                </ul>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>7. Our Vision</h3>
+
+                <p>
+                    We envision CivicConnect as a reliable digital
+                    bridge between communities and civic
+                    administration, helping create cleaner,
+                    safer and better-managed neighbourhoods.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEEDBACK PAGE -->
+        <section class="page" id="feedback">
+
+            <h2>Share Your Feedback</h2>
+
+            <p>
+                Tell us about your experience using CivicConnect.
+                Your suggestions can help us improve the platform.
+            </p>
+
+            <form id="feedbackForm">
+
+                <label>Your Name (optional)</label>
+
+                <input
+                    id="feedbackName"
+                    placeholder="Enter your name"
+                >
+
+
+                <label>Rate Your Experience</label>
+
+                <select id="rating" required>
+
+                    <option value="">Choose a rating</option>
+                    <option value="5">Excellent</option>
+                    <option value="4">Very Good</option>
+                    <option value="3">Good</option>
+                    <option value="2">Needs Improvement</option>
+                    <option value="1">Poor</option>
+
+                </select>
+
+
+                <label>Your Comments</label>
+
+                <textarea
+                    id="comments"
+                    required
+                    placeholder="Share your suggestions"
+                ></textarea>
+
+
+                <button type="submit" class="primary-button">
+                    Submit Feedback
+                </button>
+
+                <p id="feedbackMessage" class="message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- BACK TO HOME -->
+        <button class="home-button" data-go="home">
+            ← Back to Home
+        </button>
+
+    </main>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>Civic<span>Connect</span></h3>
+
+    <p>Your Community. Your Voice. Our Responsibility.</p>
+
+    <p>© 2026 CivicConnect | Student Team Project</p>
+
+</footer>
+
+</body>
+</html>

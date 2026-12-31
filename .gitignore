@@ -1,0 +1,11 @@
+target/
+uploads/complaints/*
+.env
+.env.local
+*.log
+*.class
+.idea/
+.DS_Store
+Thumbs.db
+
+uploads/
